@@ -1,0 +1,7 @@
+target/
+**/target/
+db.json
+picker/installed/
+guard/installed/
+*.old
+*.old.*

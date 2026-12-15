@@ -1,0 +1,34 @@
+[package]
+name = "m-files"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "m-files: Windows File Explorer and This PC merged into one fast native file manager"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+egui_extras = { version = "0.29", features = ["image", "file", "svg"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp", "ico", "tiff"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+egui_commonmark = "0.18"
+wry = "0.47"
+tao = "0.30"
+rusqlite = { version = "0.32", features = ["bundled"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+  "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Com", "Win32_System_Ioctl", "Win32_Security", "Win32_System_Console",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+[build-dependencies]
+winresource = "0.1"
